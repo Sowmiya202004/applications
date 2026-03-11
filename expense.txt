@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Tracker</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+}
+
+input{
+    padding:8px;
+    margin:5px;
+}
+
+button{
+    padding:8px 12px;
+    background:#28a745;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    background:white;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#eee;
+}
+
+.edit-btn{
+    background:#007bff;
+}
+
+.delete-btn{
+    background:red;
+}
+
+.summary{
+    margin-top:20px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Expense Tracker</h1>
+
+<div class="container">
+
+<!-- Salary Input -->
+<div>
+<label>Total Salary: </label>
+<input type="number" id="salary" placeholder="Enter Salary">
+</div>
+
+<br>
+
+<!-- Expense Inputs -->
+<input type="text" id="name" placeholder="Expense Name">
+<input type="number" id="amount" placeholder="Amount">
+<input type="date" id="date">
+
+<button onclick="addExpense()">Add Expense</button>
+
+<!-- Expense Table -->
+<table>
+<thead>
+<tr>
+<th>Expense Name</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+</tbody>
+</table>
+
+<!-- Summary -->
+<div class="summary">
+<p>Total Expense: $<span id="totalExpense">0</span></p>
+<p>Balance Salary: $<span id="balance">0</span></p>
+</div>
+
+</div>
+
+<script>
+
+let expenses=[];
+let editIndex=-1;
+
+function addExpense(){
+
+let name=document.getElementById("name").value;
+let amount=document.getElementById("amount").value;
+let date=document.getElementById("date").value;
+
+if(name=="" || amount=="" || date==""){
+alert("Please fill all fields");
+return;
+}
+
+let expense={name,amount,date};
+
+if(editIndex==-1){
+expenses.push(expense);
+}else{
+expenses[editIndex]=expense;
+editIndex=-1;
+}
+
+displayExpenses();
+clearInputs();
+}
+
+function displayExpenses(){
+
+let tableBody=document.getElementById("tableBody");
+tableBody.innerHTML="";
+
+let total=0;
+
+expenses.forEach((exp,index)=>{
+
+total+=Number(exp.amount);
+
+let row=`
+<tr>
+<td>${exp.name}</td>
+<td>$${exp.amount}</td>
+<td>${exp.date}</td>
+<td>
+<button class="edit-btn" onclick="editExpense(${index})">Edit</button>
+<button class="delete-btn" onclick="deleteExpense(${index})">Delete</button>
+</td>
+</tr>
+`;
+
+tableBody.innerHTML+=row;
+
+});
+
+document.getElementById("totalExpense").innerText=total;
+
+let salary=document.getElementById("salary").value;
+let balance=salary-total;
+
+document.getElementById("balance").innerText=balance>=0?balance:0;
+}
+
+function deleteExpense(index){
+expenses.splice(index,1);
+displayExpenses();
+}
+
+function editExpense(index){
+
+let exp=expenses[index];
+
+document.getElementById("name").value=exp.name;
+document.getElementById("amount").value=exp.amount;
+document.getElementById("date").value=exp.date;
+
+editIndex=index;
+}
+
+function clearInputs(){
+document.getElementById("name").value="";
+document.getElementById("amount").value="";
+document.getElementById("date").value="";
+}
+
+</script>
+
+</body>
+</html>
