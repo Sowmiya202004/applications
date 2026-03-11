@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Temperature Converter</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e3f2fd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    background: #2196f3;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1976d2;
+}
+
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Temperature Converter</h2>
+
+<input type="number" id="temp" placeholder="Enter Temperature">
+
+<select id="unit">
+<option value="c">Celsius to Fahrenheit</option>
+<option value="f">Fahrenheit to Celsius</option>
+</select>
+
+<button onclick="convertTemp()">Convert</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function convertTemp() {
+    let temp = document.getElementById("temp").value;
+    let unit = document.getElementById("unit").value;
+    let result;
+
+    if(temp === "") {
+        document.getElementById("result").innerHTML = "Please enter a temperature";
+        return;
+    }
+
+    if(unit === "c") {
+        result = (temp * 9/5) + 32;
+        document.getElementById("result").innerHTML = temp + "°C = " + result.toFixed(2) + "°F";
+    } else {
+        result = (temp - 32) * 5/9;
+        document.getElementById("result").innerHTML = temp + "°F = " + result.toFixed(2) + "°C";
+    }
+}
+</script>
+
+</body>
+</html>
